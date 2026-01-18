@@ -1325,9 +1325,85 @@
         "tags": ["账户"]
       }
     },
+    "/api/aitools/generate-chapter-tool": {
+      "post": {
+        "description": "生成章节(流式)",
+        "operationId": "ai_endpoints_generate_chapter",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateOutlineInSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutSchema_NoneType_"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutSchema_NoneType_"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutSchema_NoneType_"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutSchema_NoneType_"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "OptionalAuth": []
+          }
+        ],
+        "summary": "生成章节",
+        "tags": ["AI"]
+      }
+    },
     "/api/aitools/generate-outline-tool": {
       "post": {
-        "description": "生成书籍大纲(流式)",
+        "description": "生成大纲(流式)",
         "operationId": "ai_endpoints_generate_outline",
         "parameters": [],
         "requestBody": {
@@ -1397,7 +1473,7 @@
             "OptionalAuth": []
           }
         ],
-        "summary": "生成书籍大纲",
+        "summary": "生成大纲",
         "tags": ["AI"]
       }
     },
