@@ -252,6 +252,22 @@
         "title": "BookUpdateInSchema",
         "type": "object"
       },
+      "CategoryOutSchema": {
+        "description": "分类输出",
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": ["id", "type"],
+        "title": "CategoryOutSchema",
+        "type": "object"
+      },
       "ChapterCreateInSchema": {
         "description": "创建章节时的输入",
         "properties": {
@@ -579,6 +595,50 @@
         "title": "OutSchema[BookOutSchema]",
         "type": "object"
       },
+      "OutSchema_CategoryOutSchema_": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CategoryOutSchema"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "响应数据"
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ErrorDetailSchema"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "错误详情",
+            "title": "Errors"
+          },
+          "message": {
+            "default": "success",
+            "description": "消息",
+            "title": "Message",
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "时间戳",
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "title": "OutSchema[CategoryOutSchema]",
+        "type": "object"
+      },
       "OutSchema_ChapterOutSchema_": {
         "properties": {
           "data": {
@@ -761,6 +821,54 @@
           }
         },
         "title": "OutSchema[List[BookOutSchema]]",
+        "type": "object"
+      },
+      "OutSchema_List_CategoryOutSchema__": {
+        "properties": {
+          "data": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/CategoryOutSchema"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "响应数据",
+            "title": "Data"
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ErrorDetailSchema"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "错误详情",
+            "title": "Errors"
+          },
+          "message": {
+            "default": "success",
+            "description": "消息",
+            "title": "Message",
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "时间戳",
+            "format": "date-time",
+            "title": "Timestamp",
+            "type": "string"
+          }
+        },
+        "title": "OutSchema[List[CategoryOutSchema]]",
         "type": "object"
       },
       "OutSchema_List_ChapterOutSchema__": {
@@ -2176,6 +2284,78 @@
           }
         ],
         "summary": "更新封面图片",
+        "tags": ["书籍与文章"]
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "description": "获取所有分类列表",
+        "operationId": "book_endpoints_get_categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutSchema_List_CategoryOutSchema__"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "OptionalAuth": []
+          }
+        ],
+        "summary": "获取分类列表",
+        "tags": ["书籍与文章"]
+      }
+    },
+    "/api/categories/{category_id}": {
+      "get": {
+        "description": "获取特定分类",
+        "operationId": "book_endpoints_get_category",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "category_id",
+            "required": true,
+            "schema": {
+              "title": "Category Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutSchema_CategoryOutSchema_"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutSchema_NoneType_"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "OptionalAuth": []
+          }
+        ],
+        "summary": "获取分类",
         "tags": ["书籍与文章"]
       }
     },
